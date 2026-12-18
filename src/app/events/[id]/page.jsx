@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { contrastTextColor } from "@/lib/utils";
 
 export default function EventPage({ params }) {
     const { id } = use(params);
@@ -142,8 +143,8 @@ export default function EventPage({ params }) {
 
                 {/* Category badge */}
                 <Badge
-                    className="absolute top-6 right-6 text-white text-sm px-4 py-2"
-                    style={{ backgroundColor: category ? category.color : "#000000" }}
+                    className="absolute top-6 right-6 text-sm px-4 py-2"
+                    style={{ backgroundColor: category ? category.color : "#000000", color: contrastTextColor(category ? category.color : "#000000") }}
                 >
                     {category ? category.name : ""}
                 </Badge>
@@ -240,7 +241,7 @@ export default function EventPage({ params }) {
                                         <span className="font-semibold text-red-700">{"Мест нет"}</span>
                                     </p>
                                 ) : (
-                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{event.maxParticipants - inscriptions.length * 2}</span>
+                                    <p className="text-center text-sm text-gray-500 mb-4">Свободных мест: <span className="font-semibold text-indigo-600">{event.maxParticipants - inscriptions.length}</span>
                                     </p>
                                 )}
 

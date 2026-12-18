@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { contrastTextColor } from "@/lib/utils";
 
 /**
  * Carte d'événement - Affichage complet pour grilles et listes
@@ -121,8 +122,8 @@ export default function EventCard({ id }) {
 
                 {/* Badge catégorie - positionné en haut à gauche */}
                 <Badge
-                    className="absolute top-3 left-3 text-white"
-                    style={{ backgroundColor: category ? category.color : "#000000" }}
+                    className="absolute top-3 left-3"
+                    style={{ backgroundColor: category ? category.color : "#000000", color: contrastTextColor(category ? category.color : "#000000") }}
                 >
                     {category ? category.name : ""}
                 </Badge>
@@ -131,7 +132,7 @@ export default function EventCard({ id }) {
             {/* ==================== CONTENU ==================== */}
             <CardContent className="p-5 flex flex-col flex-1">
                 {/* Titre de l'événement - tronqué à 1 ligne */}
-                <h2 className="text-xl font-bold text-gray-900 mb-2 h-7 whitespace-nowrap overflow-visible">
+                <h2 className="text-xl font-bold text-gray-900 mb-2 h-7 whitespace-nowrap overflow-hidden text-ellipsis">
                     {event.title}
                 </h2>
 
